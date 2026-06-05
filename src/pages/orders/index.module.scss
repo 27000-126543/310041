@@ -1,0 +1,429 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  padding: $spacing-xl $page-padding;
+  color: $color-text-white;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+}
+
+.subtitle {
+  font-size: $font-size-md;
+  opacity: 0.9;
+}
+
+.tabs {
+  display: flex;
+  background: $color-bg-card;
+  padding: 0 $page-padding;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tabItem {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-lg 0;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  position: relative;
+
+  &.active {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+
+  &.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48rpx;
+    height: 6rpx;
+    background: $color-primary;
+    border-radius: $radius-round;
+  }
+
+  .badge {
+    position: absolute;
+    top: $spacing-sm;
+    right: $spacing-lg;
+    min-width: 32rpx;
+    height: 32rpx;
+    background: $color-error;
+    color: $color-text-white;
+    font-size: 20rpx;
+    border-radius: $radius-round;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8rpx;
+  }
+}
+
+.orderList {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  margin-top: $spacing-lg;
+}
+
+.orderCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.orderCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-border-light;
+}
+
+.orderType {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.typeIcon {
+  font-size: 36rpx;
+}
+
+.typeText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.orderStatus {
+  padding: 4rpx 16rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+
+  &.locked {
+    background: rgba(22, 119, 255, 0.1);
+    color: $color-primary;
+  }
+
+  &.ongoing {
+    background: rgba(0, 180, 42, 0.1);
+    color: $color-success;
+  }
+
+  &.completed {
+    background: rgba(0, 0, 0, 0.05);
+    color: $color-text-tertiary;
+  }
+
+  &.expired {
+    background: rgba(255, 82, 82, 0.1);
+    color: $color-error;
+  }
+
+  &.cancelled {
+    background: rgba(0, 0, 0, 0.05);
+    color: $color-text-tertiary;
+  }
+
+  &.charging {
+    background: rgba(0, 180, 42, 0.1);
+    color: $color-success;
+  }
+
+  &.paid {
+    background: rgba(0, 180, 42, 0.1);
+    color: $color-success;
+  }
+
+  &.pending {
+    background: rgba(255, 193, 7, 0.1);
+    color: $color-warning;
+  }
+}
+
+.orderBody {
+  margin-bottom: $spacing-md;
+}
+
+.parkingName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.orderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+
+  .label {
+    flex-shrink: 0;
+    margin-right: $spacing-md;
+  }
+
+  .value {
+    flex: 1;
+    text-align: right;
+    color: $color-text-primary;
+  }
+
+  .highlight {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+
+  .success {
+    color: $color-success;
+  }
+
+  .warning {
+    color: $color-warning;
+  }
+
+  .error {
+    color: $color-error;
+  }
+}
+
+.countdownBar {
+  background: rgba(22, 119, 255, 0.05);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-top: $spacing-md;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.countdownLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.countdownValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  font-family: monospace;
+}
+
+.orderFooter {
+  display: flex;
+  gap: $spacing-sm;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-border-light;
+}
+
+.btn {
+  flex: 1;
+  height: 64rpx;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &.primary {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+
+  &.secondary {
+    background: $color-bg-page;
+    color: $color-text-primary;
+  }
+
+  &.outline {
+    background: transparent;
+    border: 2rpx solid $color-border;
+    color: $color-text-secondary;
+  }
+
+  &.danger {
+    background: $color-error;
+    color: $color-text-white;
+  }
+
+  &.success {
+    background: $color-success;
+    color: $color-text-white;
+  }
+
+  &:disabled {
+    background: $color-disabled-bg;
+    color: $color-disabled-text;
+  }
+}
+
+.btnFull {
+  width: 100%;
+  height: 72rpx;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.emptyIcon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-lg;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-lg;
+}
+
+.emptyBtn {
+  padding: $spacing-sm $spacing-xl;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+}
+
+.timerWarning {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.chargingInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background: rgba(0, 180, 42, 0.05);
+  border-radius: $radius-md;
+  margin-top: $spacing-md;
+}
+
+.chargingIcon {
+  font-size: 40rpx;
+  animation: charging 2s infinite;
+}
+
+@keyframes charging {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.chargingDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.chargingRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-size-sm;
+}
+
+.monthlyCardInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background: linear-gradient(135deg, rgba(22, 119, 255, 0.05) 0%, rgba(22, 119, 255, 0.1) 100%);
+  border-radius: $radius-md;
+  margin-top: $spacing-md;
+}
+
+.monthlyIcon {
+  font-size: 40rpx;
+}
+
+.monthlyDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.monthlyRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-size-sm;
+}
+
+.expiring {
+  color: $color-warning;
+  font-weight: $font-weight-medium;
+}
+
+.sharedInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background: rgba(156, 39, 176, 0.05);
+  border-radius: $radius-md;
+  margin-top: $spacing-md;
+}
+
+.sharedIcon {
+  font-size: 40rpx;
+}
+
+.sharedDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.sharedRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-size-sm;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}

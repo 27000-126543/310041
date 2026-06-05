@@ -1,0 +1,366 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.mapContainer {
+  width: 100%;
+  height: 500rpx;
+  position: relative;
+  background: linear-gradient(180deg, #E8F3FF 0%, #F5F7FA 100%);
+}
+
+.tmapContainer {
+  width: 100%;
+  height: 500rpx;
+  position: relative;
+  z-index: 1;
+  min-height: 250px;
+}
+
+.wxMapWrapper {
+  width: 100%;
+  height: 500rpx;
+}
+
+.wxMap {
+  width: 100%;
+  height: 100%;
+}
+
+.mapPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #E8F3FF 0%, #F5F7FA 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.mapGrid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(22, 119, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 119, 255, 0.1) 1px, transparent 1px);
+  background-size: 60rpx 60rpx;
+}
+
+.mapMarker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  z-index: 10;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &.current {
+    z-index: 20;
+  }
+}
+
+.markerPin {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  box-shadow: $shadow-card;
+
+  &.current {
+    width: 64rpx;
+    height: 64rpx;
+    background: $color-primary;
+    color: $color-text-white;
+    font-size: 28rpx;
+    animation: pulse 2s infinite;
+  }
+
+  &.recommended {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+
+  &.normal {
+    background: $color-bg-card;
+    color: $color-primary;
+    border: 2rpx solid $color-primary;
+  }
+
+  &.low {
+    background: $color-error;
+    color: $color-text-white;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(22, 119, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 20rpx rgba(22, 119, 255, 0);
+  }
+}
+
+.markerCallout {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: $color-bg-card;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  box-shadow: $shadow-float;
+  white-space: nowrap;
+  margin-bottom: $spacing-xs;
+  z-index: 100;
+}
+
+.calloutName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.calloutInfo {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.mapControls {
+  position: absolute;
+  right: $spacing-lg;
+  bottom: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  z-index: 30;
+}
+
+.controlBtn {
+  width: 80rpx;
+  height: 80rpx;
+  background: $color-bg-card;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  box-shadow: $shadow-card;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-lg $page-padding;
+  z-index: 40;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%);
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  padding: 0 $spacing-lg;
+  height: 80rpx;
+  box-shadow: $shadow-card;
+}
+
+.searchIcon {
+  font-size: 36rpx;
+  margin-right: $spacing-sm;
+}
+
+.searchInput {
+  flex: 1;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  margin-top: $spacing-md;
+}
+
+.locationIcon {
+  font-size: 28rpx;
+  margin-right: $spacing-xs;
+}
+
+.locationText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.viewToggle {
+  display: flex;
+  position: absolute;
+  top: 32rpx;
+  right: $page-padding;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  z-index: 50;
+}
+
+.toggleItem {
+  padding: $spacing-sm $spacing-lg;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+
+  &.active {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+.quickActions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-md;
+  padding: $spacing-lg $page-padding;
+  background: $color-bg-card;
+  margin-top: -$spacing-lg;
+  border-radius: $radius-lg $radius-lg 0 0;
+  position: relative;
+  z-index: 10;
+}
+
+.actionItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-md 0;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.actionIcon {
+  font-size: 44rpx;
+  margin-bottom: $spacing-sm;
+}
+
+.actionText {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.section {
+  padding: 0 $page-padding;
+  margin-bottom: $spacing-xl;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.sectionMore {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.recommendList {
+  display: flex;
+  flex-direction: column;
+}
+
+.filterBar {
+  display: flex;
+  gap: $spacing-md;
+  padding: 0 $page-padding;
+  margin-bottom: $spacing-lg;
+  overflow-x: auto;
+
+  @include scroll-x-container;
+}
+
+.filterItem {
+  @include scroll-x-item(auto);
+  padding: 12rpx 32rpx;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  white-space: nowrap;
+
+  &.active {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+}
+
+.refreshTip {
+  text-align: center;
+  padding: $spacing-md;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  background: rgba(22, 119, 255, 0.05);
+}
+
+.realtimeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  background: rgba(0, 180, 42, 0.1);
+  color: $color-success;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  margin-left: $spacing-sm;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: $color-success;
+  border-radius: $radius-round;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}

@@ -1,0 +1,44 @@
+@use '@/styles/variables.scss' as *;
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-md 0;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.iconWrap {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spacing-sm;
+}
+
+.icon {
+  font-size: 44rpx;
+}
+
+.badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background: $color-error;
+  color: $color-text-white;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+}
+
+.name {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}

@@ -1,0 +1,110 @@
+import { ParkingLot } from '@/types';
+
+export const parkingLots: ParkingLot[] = [
+  {
+    id: '1',
+    name: '万达广场地下停车场',
+    address: '市中心商业区万达广场B1层',
+    distance: 0.3,
+    price: 6,
+    priceUnit: '元/小时',
+    totalSpots: 500,
+    availableSpots: 128,
+    rating: 4.8,
+    tags: ['室内', '有充电桩', '24小时'],
+    image: 'https://picsum.photos/id/1031/600/400',
+    isRecommended: true
+  },
+  {
+    id: '2',
+    name: '城市中心广场停车场',
+    address: '人民大道88号',
+    distance: 0.5,
+    price: 8,
+    priceUnit: '元/小时',
+    totalSpots: 300,
+    availableSpots: 45,
+    rating: 4.5,
+    tags: ['室内', '有充电桩'],
+    image: 'https://picsum.photos/id/1058/600/400'
+  },
+  {
+    id: '3',
+    name: '科技园A区停车场',
+    address: '高新技术园区科技路1号',
+    distance: 1.2,
+    price: 4,
+    priceUnit: '元/小时',
+    totalSpots: 800,
+    availableSpots: 356,
+    rating: 4.6,
+    tags: ['露天', '大型车可停'],
+    image: 'https://picsum.photos/id/1067/600/400',
+    isRecommended: true
+  },
+  {
+    id: '4',
+    name: '高铁站东广场停车场',
+    address: '高铁站东出口',
+    distance: 2.1,
+    price: 5,
+    priceUnit: '元/小时',
+    totalSpots: 1000,
+    availableSpots: 678,
+    rating: 4.3,
+    tags: ['室内', '24小时', '有充电桩'],
+    image: 'https://picsum.photos/id/1071/600/400'
+  },
+  {
+    id: '5',
+    name: '市民中心地下车库',
+    address: '市民广场北侧',
+    distance: 0.8,
+    price: 3,
+    priceUnit: '元/小时',
+    totalSpots: 400,
+    availableSpots: 89,
+    rating: 4.7,
+    tags: ['室内', '有充电桩', '月卡优惠'],
+    image: 'https://picsum.photos/id/1076/600/400'
+  },
+  {
+    id: '6',
+    name: '奥体中心停车场',
+    address: '体育路奥体中心南门',
+    distance: 3.2,
+    price: 5,
+    priceUnit: '元/小时',
+    totalSpots: 1500,
+    availableSpots: 1024,
+    rating: 4.4,
+    tags: ['露天', '大型车可停'],
+    image: 'https://picsum.photos/id/1078/600/400'
+  },
+  {
+    id: '7',
+    name: '金融街中心停车场',
+    address: '金融街18号',
+    distance: 1.5,
+    price: 10,
+    priceUnit: '元/小时',
+    totalSpots: 200,
+    availableSpots: 12,
+    rating: 4.9,
+    tags: ['室内', 'VIP专属', '有充电桩'],
+    image: 'https://picsum.photos/id/1081/600/400'
+  },
+  {
+    id: '8',
+    name: '大学城停车场',
+    address: '学府路大学城西门口',
+    distance: 4.5,
+    price: 2,
+    priceUnit: '元/小时',
+    totalSpots: 600,
+    availableSpots: 423,
+    rating: 4.2,
+    tags: ['露天', '学生优惠'],
+    image: 'https://picsum.photos/id/1082/600/400'
+  }
+];

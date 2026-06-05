@@ -1,0 +1,511 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 200rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  padding: $spacing-xl $page-padding;
+  color: $color-text-white;
+  text-align: center;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-sm;
+}
+
+.amount {
+  font-size: 96rpx;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+  font-family: monospace;
+}
+
+.currency {
+  font-size: $font-size-xl;
+  margin-right: $spacing-xs;
+}
+
+.desc {
+  font-size: $font-size-md;
+  opacity: 0.9;
+}
+
+.section {
+  background: $color-bg-card;
+  margin: $spacing-md;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+}
+
+.orderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+
+  .label {
+    flex-shrink: 0;
+    margin-right: $spacing-md;
+  }
+
+  .value {
+    flex: 1;
+    text-align: right;
+    color: $color-text-primary;
+  }
+
+  .highlight {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+
+  .success {
+    color: $color-success;
+  }
+
+  .error {
+    color: $color-error;
+  }
+
+  .warning {
+    color: $color-warning;
+  }
+}
+
+.divider {
+  height: 1rpx;
+  background: $color-border-light;
+  margin: $spacing-md 0;
+}
+
+.paymentMethods {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.paymentMethod {
+  display: flex;
+  align-items: center;
+  padding: $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  border: 2rpx solid transparent;
+
+  &.active {
+    border-color: $color-primary;
+    background: rgba(22, 119, 255, 0.05);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+.methodIcon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: $spacing-lg;
+  flex-shrink: 0;
+
+  &.balance {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  }
+
+  &.wechat {
+    background: #07c160;
+  }
+
+  &.alipay {
+    background: #1677ff;
+  }
+}
+
+.methodInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.methodName {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.methodDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.methodRadio {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &.active {
+    border-color: $color-primary;
+    background: $color-primary;
+
+    &::after {
+      content: '';
+      width: 16rpx;
+      height: 16rpx;
+      background: $color-text-white;
+      border-radius: $radius-round;
+    }
+  }
+}
+
+.balanceInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-left: auto;
+  margin-right: $spacing-md;
+}
+
+.balanceAmount {
+  font-size: $font-size-lg;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.insufficient {
+  color: $color-error;
+  font-size: $font-size-sm;
+}
+
+.memberDiscount {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 193, 7, 0.05));
+  border: 2rpx solid rgba(255, 193, 7, 0.2);
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  margin-top: $spacing-md;
+}
+
+.discountTitle {
+  font-size: $font-size-md;
+  color: $color-warning;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+}
+
+.discountIcon {
+  font-size: 28rpx;
+  margin-right: $spacing-sm;
+}
+
+.discountContent {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.discountRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.discountRow .value {
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.discountRow .saved {
+  color: $color-success;
+}
+
+.couponSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.couponItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  border: 2rpx dashed $color-border-light;
+
+  &.selected {
+    border-color: $color-primary;
+    background: rgba(22, 119, 255, 0.02);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+.couponInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.couponAmount {
+  font-size: $font-size-xl;
+  color: $color-error;
+  font-weight: $font-weight-bold;
+}
+
+.couponDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.couponValidity {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.couponRadio {
+  width: 40rpx;
+  height: 1px;
+  background: $color-border;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.selected {
+    border-color: $color-primary;
+    background: $color-primary;
+
+    &::after {
+      content: '';
+      width: 16rpx;
+      height: 16rpx;
+      background: $color-text-white;
+      border-radius: $radius-round;
+    }
+  }
+}
+
+.invoiceSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.invoiceOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md 0;
+}
+
+.invoiceLabel {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+}
+
+.invoiceInput {
+  flex: 1;
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  border: 1rpx solid $color-border;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  margin-top: $spacing-md;
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $color-bg-card;
+  padding: $spacing-lg $page-padding;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.totalInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.totalLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.totalValue {
+  font-size: $font-size-xl;
+  color: $color-primary;
+  font-weight: $font-weight-bold;
+}
+
+.payBtn {
+  flex: 1;
+  height: 88rpx;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+
+  &.disabled {
+    background: $color-disabled-bg;
+    color: $color-disabled-text;
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+.successModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: $page-padding;
+}
+
+.successContent {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  width: 100%;
+  max-width: 600rpx;
+  text-align: center;
+}
+
+.successIcon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-lg;
+}
+
+.successTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.successAmount {
+  font-size: $font-size-xxl;
+  color: $color-success;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-lg;
+}
+
+.successInfo {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xl;
+  line-height: 1.6;
+}
+
+.successButtons {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.successBtn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &.secondary {
+    background: $color-bg-page;
+    color: $color-text-primary;
+  }
+
+  &.primary {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+}
+
+.switch {
+  width: 100rpx;
+  height: 60rpx;
+  background: $color-disabled-bg;
+  border-radius: $radius-round;
+  position: relative;
+  transition: all $transition-base;
+
+  &.active {
+    background: $color-success;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4rpx;
+    left: 4rpx;
+    width: 52rpx;
+    height: 52rpx;
+    background: $color-text-white;
+    border-radius: $radius-round;
+    transition: all $transition-base;
+  }
+
+  &.active::after {
+    transform: translateX(40rpx);
+  }
+}

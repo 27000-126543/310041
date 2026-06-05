@@ -1,0 +1,526 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  padding: $spacing-xl $page-padding;
+  background: linear-gradient(135deg, $color-success 0%, #2E7D32 100%);
+  color: $color-text-inverse;
+}
+
+.headerTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+}
+
+.headerDesc {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+}
+
+.tabs {
+  display: flex;
+  padding: $spacing-md $page-padding 0;
+  gap: $spacing-md;
+  position: sticky;
+  top: 0;
+  background: $color-bg-page;
+  z-index: 10;
+}
+
+.tab {
+  flex: 1;
+  padding: $spacing-md;
+  text-align: center;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  border-radius: $border-radius-md;
+  background: $color-bg-card;
+  transition: all 0.2s ease;
+
+  &.active {
+    background: $color-success;
+    color: $color-text-inverse;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.section {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.statsRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.statCard {
+  flex: 1;
+  background: $color-bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  text-align: center;
+  box-shadow: $shadow-sm;
+}
+
+.statValue {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-success;
+  margin-bottom: $spacing-xs;
+}
+
+.statLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.parkingList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.parkingCard {
+  background: $color-bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+
+  &.available {
+    border-left: 8rpx solid $color-success;
+  }
+
+  &.rented {
+    border-left: 8rpx solid $color-warning;
+  }
+
+  &.expired {
+    border-left: 8rpx solid $color-border;
+    opacity: 0.6;
+  }
+
+  &.myParking {
+    border-left: 8rpx solid $color-primary;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+}
+
+.cardTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.cardAddress {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.statusBadge {
+  padding: 4rpx 12rpx;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+
+  &.available {
+    background: rgba($color-success, 0.1);
+    color: $color-success;
+  }
+
+  &.rented {
+    background: rgba($color-warning, 0.1);
+    color: $color-warning;
+  }
+
+  &.expired {
+    background: rgba($color-text-tertiary, 0.1);
+    color: $color-text-tertiary;
+  }
+}
+
+.cardInfo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.infoLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.priceInfo {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.price {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.priceUnit {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.cardActions {
+  display: flex;
+  gap: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-border;
+}
+
+.actionBtn {
+  flex: 1;
+  padding: $spacing-sm;
+  text-align: center;
+  border-radius: $border-radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &.primary {
+    background: $color-success;
+    color: $color-text-inverse;
+  }
+
+  &.secondary {
+    background: rgba($color-primary, 0.1);
+    color: $color-primary;
+  }
+
+  &.warning {
+    background: rgba($color-warning, 0.1);
+    color: $color-warning;
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.emptyIcon {
+  font-size: 100rpx;
+  margin-bottom: $spacing-lg;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-md;
+}
+
+.emptyAction {
+  color: $color-primary;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+}
+
+.addBtn {
+  position: fixed;
+  bottom: 40rpx;
+  left: $page-padding;
+  right: $page-padding;
+  height: 88rpx;
+  background: $color-success;
+  color: $color-text-inverse;
+  border-radius: $border-radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  box-shadow: $shadow-lg;
+  z-index: 100;
+
+  &:active {
+    background: #2E7D32;
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: $page-padding;
+}
+
+.modalContent {
+  width: 100%;
+  background: $color-bg-card;
+  border-radius: $border-radius-xl;
+  padding: $spacing-xl;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modalTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xl;
+  text-align: center;
+}
+
+.formGroup {
+  margin-bottom: $spacing-lg;
+}
+
+.formLabel {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-sm;
+  font-weight: $font-weight-medium;
+}
+
+.formInput {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 $spacing-md;
+  border: 2rpx solid $color-border;
+  border-radius: $border-radius-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  background: $color-bg-page;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: $color-success;
+  }
+}
+
+.formTextarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: $spacing-md;
+  border: 2rpx solid $color-border;
+  border-radius: $border-radius-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  background: $color-bg-page;
+  box-sizing: border-box;
+  line-height: 1.5;
+
+  &:focus {
+    border-color: $color-success;
+  }
+}
+
+.formRow {
+  display: flex;
+  gap: $spacing-md;
+
+  .formGroup {
+    flex: 1;
+  }
+}
+
+.datePicker {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.dateInput {
+  flex: 1;
+  height: 80rpx;
+  padding: 0 $spacing-md;
+  border: 2rpx solid $color-border;
+  border-radius: $border-radius-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  background: $color-bg-page;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &.selected {
+    border-color: $color-success;
+  }
+}
+
+.modalActions {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+}
+
+.modalBtn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: $border-radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+
+  &.cancel {
+    background: $color-bg-page;
+    color: $color-text-secondary;
+    border: 2rpx solid $color-border;
+  }
+
+  &.confirm {
+    background: $color-success;
+    color: $color-text-inverse;
+
+    &:active {
+      background: #2E7D32;
+    }
+  }
+}
+
+.ownerInfo {
+  padding: $spacing-md;
+  background: rgba($color-success, 0.05);
+  border-radius: $border-radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.ownerLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.ownerName {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.rentPeriod {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+  margin-top: $spacing-md;
+}
+
+.rentDate {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 $spacing-md;
+  border: 2rpx solid $color-border;
+  border-radius: $border-radius-md;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  background: $color-bg-page;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &.selected {
+    border-color: $color-success;
+  }
+}
+
+.rentArrow {
+  font-size: $font-size-lg;
+  color: $color-text-tertiary;
+}
+
+.totalPrice {
+  margin-top: $spacing-lg;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, rgba($color-primary, 0.05) 0%, rgba($color-success, 0.05) 100%);
+  border-radius: $border-radius-md;
+  text-align: center;
+}
+
+.totalPriceLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.totalPriceValue {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.earningsInfo {
+  padding: $spacing-md;
+  background: rgba($color-success, 0.05);
+  border-radius: $border-radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.earningsRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-xs;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.earningsLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.earningsValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+
+  &.success {
+    color: $color-success;
+  }
+
+  &.primary {
+    color: $color-primary;
+  }
+}

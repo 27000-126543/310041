@@ -1,0 +1,54 @@
+// ============================================
+// 主题配色变量（智慧停车主题）
+// ============================================
+
+// 品牌主题色
+$color-primary: #1677FF;
+$color-primary-light: #4096FF;
+$color-primary-dark: #0E59D2;
+
+// 功能色
+$color-success: #00B42A;
+$color-warning: #FF7D00;
+$color-error: #F53F3F;
+$color-info: #1677FF;
+
+// 业务专用色
+$color-available: #00B42A;
+$color-price: #F53F3F;
+$color-tag-bg: #E8F3FF;
+
+// 背景色
+$color-bg-page: #F5F7FA;
+$color-bg-card: #FFFFFF;
+$color-bg-hover: #F2F3F5;
+
+// 文本色
+$color-text-primary: #1D2129;
+$color-text-secondary: #4E5969;
+$color-text-tertiary: #86909C;
+$color-text-disabled: #C9CDD4;
+$color-text-white: #FFFFFF;
+
+// 边框色
+$color-border: #E5E6EB;
+$color-border-light: #F2F3F5;
+$color-divider: #F2F3F5;
+$color-text-inverse: #FFFFFF;
+$color-disabled-bg: #F5F5F5;
+$color-disabled-text: #C9CDD4;
+$color-bg-input: #FFFFFF;
+$color-bg-overlay: rgba(0, 0, 0, 0.5);
+$color-bg-modal: #FFFFFF;
+$color-tag-text: #1677FF;
+$color-primary-active: #0E59D2;
+$color-success-light: rgba(0, 180, 42, 0.1);
+$color-warning-light: rgba(255, 125, 0, 0.1);
+$color-error-light: rgba(245, 63, 63, 0.1);
+$border-radius-sm: 8rpx;
+$border-radius-md: 12rpx;
+$border-radius-lg: 16rpx;
+$border-radius-xl: 20rpx;
+$shadow-sm: 0 1rpx 4rpx rgba(0, 0, 0, 0.05);
+$shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
+$shadow-button: 0 4rpx 12rpx rgba(22, 119, 255, 0.3);

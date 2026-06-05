@@ -1,0 +1,604 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 160rpx;
+}
+
+.imageSection {
+  width: 100%;
+  height: 400rpx;
+  position: relative;
+}
+
+.coverImage {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120rpx;
+}
+
+.backBtn {
+  position: absolute;
+  top: 80rpx;
+  left: 32rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  font-size: 40rpx;
+  z-index: 10;
+}
+
+.favoriteBtn {
+  position: absolute;
+  top: 80rpx;
+  right: 32rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  font-size: 36rpx;
+  z-index: 10;
+}
+
+.shareBtn {
+  position: absolute;
+  top: 80rpx;
+  right: 128rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  font-size: 36rpx;
+  z-index: 10;
+}
+
+.basicInfo {
+  background: $color-bg-card;
+  padding: $spacing-lg $page-padding;
+  margin-top: -$spacing-lg;
+  border-radius: $radius-lg $radius-lg 0 0;
+  position: relative;
+  z-index: 5;
+}
+
+.name {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.tag {
+  padding: 4rpx 16rpx;
+  background: rgba(22, 119, 255, 0.1);
+  color: $color-primary;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+}
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  margin-bottom: $spacing-md;
+}
+
+.addressIcon {
+  font-size: 28rpx;
+  margin-right: $spacing-sm;
+  margin-top: 4rpx;
+}
+
+.quickActions {
+  display: flex;
+  gap: $spacing-lg;
+}
+
+.quickAction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: $spacing-md 0;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.actionIcon {
+  font-size: 44rpx;
+  margin-bottom: $spacing-xs;
+}
+
+.actionText {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.realtimeSection {
+  background: $color-bg-card;
+  margin-top: $spacing-md;
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+}
+
+.availabilityCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  color: $color-text-white;
+  margin-bottom: $spacing-lg;
+}
+
+.availabilityHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+}
+
+.availabilityLabel {
+  font-size: $font-size-md;
+  opacity: 0.9;
+}
+
+.realtimeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4rpx 16rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: $color-success;
+  border-radius: $radius-round;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.availabilityNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.availableNum {
+  font-size: 72rpx;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+}
+
+.totalNum {
+  font-size: $font-size-lg;
+  opacity: 0.8;
+}
+
+.availabilityBar {
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-round;
+  overflow: hidden;
+  margin-bottom: $spacing-sm;
+}
+
+.availabilityFill {
+  height: 100%;
+  background: $color-success;
+  border-radius: $radius-round;
+  transition: width $transition-base;
+
+  &.low {
+    background: $color-warning;
+  }
+
+  &.veryLow {
+    background: $color-error;
+  }
+}
+
+.availabilityTip {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+}
+
+.spotTypes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+}
+
+.spotType {
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spotTypeInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.spotTypeName {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  margin-bottom: 4rpx;
+}
+
+.spotTypeCount {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.spotTypePrice {
+  font-size: $font-size-lg;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.priceSection, .chargerSection, .monthlySection, .reviewSection {
+  background: $color-bg-card;
+  margin-top: $spacing-md;
+  padding: $spacing-lg $page-padding;
+}
+
+.priceInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.priceItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-border-light;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.priceLabel {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.priceValue {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.priceNote {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  line-height: 1.6;
+  margin-top: $spacing-md;
+}
+
+.chargerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.chargerType {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+}
+
+.chargerTypeInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.chargerTypeName {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  margin-bottom: 4rpx;
+}
+
+.chargerTypeStatus {
+  font-size: $font-size-sm;
+  color: $color-success;
+
+  &.busy {
+    color: $color-warning;
+  }
+}
+
+.chargerTypePrice {
+  font-size: $font-size-lg;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.monthlyCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, rgba(22, 119, 255, 0.05) 0%, rgba(22, 119, 255, 0.1) 100%);
+  border-radius: $radius-lg;
+  border: 2rpx solid rgba(22, 119, 255, 0.2);
+}
+
+.monthlyCardInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.monthlyCardTitle {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-xs;
+}
+
+.monthlyCardDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.monthlyCardBtn {
+  padding: $spacing-sm $spacing-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+}
+
+.reviewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+}
+
+.reviewScore {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-xs;
+}
+
+.scoreNum {
+  font-size: 48rpx;
+  color: $color-warning;
+  font-weight: $font-weight-bold;
+}
+
+.scoreText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.reviewCount {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.reviewItem {
+  padding-bottom: $spacing-lg;
+  border-bottom: 1rpx solid $color-border-light;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.reviewUser {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-sm;
+}
+
+.reviewAvatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.reviewUserName {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  margin-bottom: 4rpx;
+}
+
+.reviewTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.reviewRating {
+  margin-left: auto;
+  color: $color-warning;
+  font-size: $font-size-sm;
+}
+
+.reviewContent {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: 1.6;
+  margin-bottom: $spacing-sm;
+}
+
+.reviewTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.reviewTag {
+  padding: 4rpx 12rpx;
+  background: $color-bg-page;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.predictionSection {
+  background: linear-gradient(135deg, rgba(0, 180, 42, 0.05) 0%, rgba(0, 180, 42, 0.1) 100%);
+  margin-top: $spacing-md;
+  padding: $spacing-lg $page-padding;
+  border-left: 6rpx solid $color-success;
+}
+
+.predictionTitle {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-md;
+}
+
+.predictionContent {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.predictionTips {
+  margin-top: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.predictionTip {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.tipIcon {
+  font-size: 24rpx;
+  margin-top: 4rpx;
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $color-bg-card;
+  padding: $spacing-lg $page-padding;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  display: flex;
+  gap: $spacing-md;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.priceDisplay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.priceLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.priceValue {
+  font-size: $font-size-xl;
+  color: $color-primary;
+  font-weight: $font-weight-bold;
+}
+
+.navBtn {
+  flex: 1;
+  height: 88rpx;
+  background: $color-bg-page;
+  color: $color-text-primary;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+}
+
+.bookBtn {
+  flex: 2;
+  height: 88rpx;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+
+  &.disabled {
+    background: $color-disabled-bg;
+    color: $color-disabled-text;
+  }
+}

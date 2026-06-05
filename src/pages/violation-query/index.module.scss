@@ -1,0 +1,437 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  padding: $spacing-xl $page-padding;
+  background: linear-gradient(135deg, #FF6B6B 0%, #EE5A5A 100%);
+  color: $color-text-inverse;
+}
+
+.headerTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+}
+
+.headerDesc {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+}
+
+.creditCard {
+  margin: $spacing-lg $page-padding;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(238, 90, 90, 0.05) 100%);
+  border-radius: $border-radius-lg;
+  border: 2rpx solid rgba(255, 107, 107, 0.2);
+}
+
+.creditHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.creditLabel {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.creditScore {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.creditLevel {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+
+  &.excellent {
+    background: rgba($color-success, 0.1);
+    color: $color-success;
+  }
+
+  &.good {
+    background: rgba($color-primary, 0.1);
+    color: $color-primary;
+  }
+
+  &.medium {
+    background: rgba($color-warning, 0.1);
+    color: $color-warning;
+  }
+
+  &.low {
+    background: rgba($color-error, 0.1);
+    color: $color-error;
+  }
+}
+
+.creditDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.searchSection {
+  padding: $spacing-lg $page-padding;
+}
+
+.searchBox {
+  background: $color-bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.searchTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+}
+
+.vehicleSelector {
+  display: flex;
+  gap: $spacing-md;
+  overflow-x: auto;
+  padding-bottom: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.vehicleOption {
+  flex-shrink: 0;
+  padding: $spacing-md $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $border-radius-md;
+  border: 2rpx solid $color-border;
+  transition: all 0.2s ease;
+
+  &.selected {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.05);
+  }
+}
+
+.vehiclePlate {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  font-family: 'Courier New', monospace;
+}
+
+.vehicleName {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: $spacing-xs;
+}
+
+.searchBtn {
+  height: 88rpx;
+  background: linear-gradient(135deg, #FF6B6B 0%, #EE5A5A 100%);
+  color: $color-text-inverse;
+  border-radius: $border-radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  gap: $spacing-sm;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.section {
+  padding: 0 $page-padding $spacing-lg;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.violationList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.violationCard {
+  background: $color-bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+  border-left: 8rpx solid $color-warning;
+
+  &.paid {
+    border-left-color: $color-success;
+    opacity: 0.8;
+  }
+}
+
+.violationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+}
+
+.violationType {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.violationStatus {
+  padding: 4rpx 12rpx;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+
+  &.unpaid {
+    background: rgba($color-warning, 0.1);
+    color: $color-warning;
+  }
+
+  &.paid {
+    background: rgba($color-success, 0.1);
+    color: $color-success;
+  }
+}
+
+.violationInfo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.infoLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.violationActions {
+  display: flex;
+  gap: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-border;
+}
+
+.actionBtn {
+  flex: 1;
+  padding: $spacing-sm;
+  text-align: center;
+  border-radius: $border-radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &.primary {
+    background: $color-error;
+    color: $color-text-inverse;
+
+    &:active {
+      background: darken($color-error, 10%);
+    }
+  }
+
+  &.secondary {
+    background: rgba($color-text-tertiary, 0.1);
+    color: $color-text-tertiary;
+  }
+}
+
+.totalSection {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(238, 90, 90, 0.05) 100%);
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.totalLabel {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.totalValue {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-semibold;
+
+  &.highlight {
+    font-size: $font-size-xl;
+    color: $color-error;
+  }
+}
+
+.payAllBtn {
+  height: 88rpx;
+  background: $color-error;
+  color: $color-text-inverse;
+  border-radius: $border-radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+
+  &:active {
+    background: darken($color-error, 10%);
+  }
+
+  &.disabled {
+    background: $color-border;
+    color: $color-text-tertiary;
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.emptyIcon {
+  font-size: 100rpx;
+  margin-bottom: $spacing-lg;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.emptySubText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.historySection {
+  margin-top: $spacing-xl;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: $page-padding;
+}
+
+.modalContent {
+  width: 100%;
+  background: $color-bg-card;
+  border-radius: $border-radius-xl;
+  padding: $spacing-xl;
+}
+
+.modalTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+  text-align: center;
+}
+
+.modalDesc {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xl;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.warningBox {
+  background: rgba($color-warning, 0.1);
+  border-radius: $border-radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.warningText {
+  font-size: $font-size-sm;
+  color: $color-warning;
+  line-height: 1.6;
+}
+
+.modalActions {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.modalBtn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: $border-radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+
+  &.cancel {
+    background: $color-bg-page;
+    color: $color-text-secondary;
+    border: 2rpx solid $color-border;
+  }
+
+  &.confirm {
+    background: $color-error;
+    color: $color-text-inverse;
+
+    &:active {
+      background: darken($color-error, 10%);
+    }
+  }
+}

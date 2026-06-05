@@ -1,0 +1,546 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 160rpx;
+}
+
+.header {
+  padding: $spacing-xl $page-padding;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+}
+
+.headerTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-sm;
+}
+
+.headerDesc {
+  font-size: $font-size-md;
+  opacity: 0.9;
+}
+
+.section {
+  background: $color-bg-card;
+  margin: $spacing-md;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+}
+
+.parkingInfo {
+  display: flex;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-border-light;
+}
+
+.parkingIcon {
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, rgba(22, 119, 255, 0.1) 0%, rgba(22, 119, 255, 0.2) 100%);
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  flex-shrink: 0;
+}
+
+.parkingDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.parkingName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.parkingAddress {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.parkingDistance {
+  font-size: $font-size-sm;
+  color: $color-primary;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.infoLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.infoValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+
+  &.success {
+    color: $color-success;
+  }
+
+  &.warning {
+    color: $color-warning;
+  }
+
+  &.error {
+    color: $color-error;
+  }
+}
+
+.vehicleSelector {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.vehicleOption {
+  display: flex;
+  align-items: center;
+  padding: $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  border: 2rpx solid transparent;
+
+  &.active {
+    border-color: $color-primary;
+    background: rgba(22, 119, 255, 0.05);
+  }
+}
+
+.vehicleRadio {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-round;
+  margin-right: $spacing-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.active {
+    border-color: $color-primary;
+    background: $color-primary;
+
+    &::after {
+      content: '';
+      width: 16rpx;
+      height: 16rpx;
+      background: $color-text-white;
+      border-radius: $radius-round;
+    }
+  }
+}
+
+.vehicleInfo {
+  flex: 1;
+}
+
+.vehiclePlate {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.vehicleDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.vehicleBadge {
+  padding: 4rpx 12rpx;
+  background: $color-warning;
+  color: $color-text-white;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  margin-left: $spacing-sm;
+}
+
+.addVehicleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  border: 2rpx dashed $color-border;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.addVehicleIcon {
+  font-size: 36rpx;
+  margin-right: $spacing-sm;
+}
+
+.spotTypeSelector {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.spotTypeOption {
+  display: flex;
+  align-items: center;
+  padding: $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  border: 2rpx solid transparent;
+
+  &.active {
+    border-color: $color-primary;
+    background: rgba(22, 119, 255, 0.05);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+.spotTypeRadio {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-round;
+  margin-right: $spacing-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.active {
+    border-color: $color-primary;
+    background: $color-primary;
+
+    &::after {
+      content: '';
+      width: 16rpx;
+      height: 16rpx;
+      background: $color-text-white;
+      border-radius: $radius-round;
+    }
+  }
+}
+
+.spotTypeInfo {
+  flex: 1;
+}
+
+.spotTypeName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.spotTypeDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.spotTypePrice {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.countdownSection {
+  background: linear-gradient(135deg, rgba(0, 180, 42, 0.05) 0%, rgba(0, 180, 42, 0.1) 100%);
+  border: 2rpx solid rgba(0, 180, 42, 0.2);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  text-align: center;
+}
+
+.countdownTitle {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  font-weight: $font-weight-semibold;
+}
+
+.countdownTimer {
+  font-size: 72rpx;
+  font-weight: $font-weight-bold;
+  color: $color-success;
+  font-family: monospace;
+  margin-bottom: $spacing-md;
+
+  &.warning {
+    color: $color-warning;
+  }
+
+  &.urgent {
+    color: $color-error;
+    animation: pulse 1s infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.countdownDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.ruleSection {
+  background: rgba(255, 193, 7, 0.05);
+  border: 2rpx solid rgba(255, 193, 7, 0.2);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+}
+
+.ruleTitle {
+  font-size: $font-size-md;
+  color: $color-warning;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+}
+
+.ruleIcon {
+  font-size: 28rpx;
+  margin-right: $spacing-sm;
+}
+
+.ruleList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.ruleItem {
+  display: flex;
+  align-items: flex-start;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.ruleDot {
+  color: $color-warning;
+  margin-right: $spacing-sm;
+  margin-top: 4rpx;
+}
+
+.summarySection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+
+  &.highlight {
+    font-size: $font-size-lg;
+    color: $color-text-primary;
+    font-weight: $font-weight-semibold;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-border-light;
+    margin-top: $spacing-sm;
+  }
+}
+
+.summaryValue {
+  color: $color-text-primary;
+
+  &.primary {
+    color: $color-primary;
+    font-weight: $font-weight-bold;
+  }
+
+  &.success {
+    color: $color-success;
+  }
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $color-bg-card;
+  padding: $spacing-lg $page-padding;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  display: flex;
+  gap: $spacing-md;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.priceDisplay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.priceLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.priceValue {
+  font-size: $font-size-xl;
+  color: $color-primary;
+  font-weight: $font-weight-bold;
+}
+
+.cancelBtn {
+  flex: 1;
+  height: 88rpx;
+  background: $color-bg-page;
+  color: $color-text-primary;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+}
+
+.confirmBtn {
+  flex: 2;
+  height: 88rpx;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+
+  &.disabled {
+    background: $color-disabled-bg;
+    color: $color-disabled-text;
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: $page-padding;
+}
+
+.modalContent {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.modalTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  text-align: center;
+  margin-bottom: $spacing-lg;
+}
+
+.modalIcon {
+  font-size: 120rpx;
+  text-align: center;
+  margin-bottom: $spacing-lg;
+}
+
+.modalInfo {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+}
+
+.modalParking {
+  font-size: $font-size-lg;
+  color: $color-text-primary;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+}
+
+.modalSpot {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-sm;
+}
+
+.modalExpire {
+  font-size: $font-size-md;
+  color: $color-success;
+  font-weight: $font-weight-semibold;
+}
+
+.modalButtons {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.modalBtn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &.secondary {
+    background: $color-bg-page;
+    color: $color-text-primary;
+  }
+
+  &.primary {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+}

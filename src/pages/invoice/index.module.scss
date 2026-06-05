@@ -1,0 +1,311 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: $spacing-xl $page-padding;
+  color: $color-text-white;
+  text-align: center;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-sm;
+}
+
+.status {
+  font-size: $font-size-md;
+  opacity: 0.9;
+}
+
+.invoiceCard {
+  background: $color-bg-card;
+  margin: $spacing-md;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-card;
+}
+
+.invoiceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1rpx dashed $color-border-light;
+}
+
+.invoiceType {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.invoiceStatus {
+  padding: 4rpx 16rpx;
+  background: rgba(0, 180, 42, 0.1);
+  color: $color-success;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+}
+
+.invoiceInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+
+  .label {
+    flex-shrink: 0;
+    margin-right: $spacing-md;
+    color: $color-text-tertiary;
+  }
+
+  .value {
+    flex: 1;
+    text-align: right;
+    color: $color-text-primary;
+  }
+
+  .highlight {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+
+  .large {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.divider {
+  height: 1rpx;
+  background: $color-border-light;
+  margin: $spacing-md 0;
+}
+
+.amountSection {
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, rgba(22, 119, 255, 0.05) 0%, rgba(22, 119, 255, 0.1) 100%);
+  border-radius: $radius-md;
+  margin-top: $spacing-lg;
+}
+
+.amountRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .label {
+    font-size: $font-size-md;
+    color: $color-text-secondary;
+  }
+
+  .value {
+    font-size: $font-size-xxl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+
+  .currency {
+    font-size: $font-size-lg;
+    margin-right: $spacing-xs;
+  }
+}
+
+.taxSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx dashed $color-border-light;
+}
+
+.taxRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-xl $page-padding;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &.primary {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+
+  &.secondary {
+    background: $color-bg-card;
+    color: $color-text-primary;
+    border: 2rpx solid $color-border;
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+.qrSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-xl;
+  margin: $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+}
+
+.qrCode {
+  width: 300rpx;
+  height: 300rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120rpx;
+  margin-bottom: $spacing-lg;
+}
+
+.qrTip {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.detailSection {
+  background: $color-bg-card;
+  margin: $spacing-md;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.detailItem {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-border-light;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .label {
+    color: $color-text-tertiary;
+  }
+
+  .value {
+    color: $color-text-primary;
+    text-align: right;
+    flex: 1;
+    margin-left: $spacing-md;
+  }
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 40rpx;
+}
+
+.timelineItem {
+  position: relative;
+  padding-bottom: $spacing-xl;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -28rpx;
+    top: 8rpx;
+    width: 20rpx;
+    height: 20rpx;
+    background: $color-success;
+    border-radius: $radius-round;
+    z-index: 1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -20rpx;
+    top: 32rpx;
+    width: 2rpx;
+    height: calc(100% - 32rpx);
+    background: $color-border-light;
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+}
+
+.timelineTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.timelineTime {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.timelineDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-top: $spacing-xs;
+}

@@ -1,0 +1,567 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  padding: $spacing-xl $page-padding;
+}
+
+.headerTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: $spacing-xs;
+}
+
+.updateTime {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.filterSection {
+  margin: -40rpx $page-padding 0;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.filterRow {
+  display: flex;
+  gap: $spacing-lg;
+}
+
+.filterItem {
+  flex: 1;
+}
+
+.filterLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-sm;
+}
+
+.filterPicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+}
+
+.pickerArrow {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.timeRangeGroup {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.timeRangeBtn {
+  flex: 1;
+  padding: $spacing-md;
+  text-align: center;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+
+  &.active {
+    background: $color-primary;
+    color: $color-text-white;
+  }
+}
+
+.tabs {
+  display: flex;
+  padding: $spacing-lg $page-padding;
+  gap: $spacing-md;
+}
+
+.tab {
+  flex: 1;
+  padding: $spacing-md;
+  text-align: center;
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  box-shadow: $shadow-card;
+
+  &.active {
+    background: $color-primary;
+    color: $color-text-white;
+  }
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  padding: 0 $page-padding;
+}
+
+.metricsSection {
+  padding-bottom: $spacing-lg;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  padding: 0 $page-padding;
+}
+
+.metricCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.metricHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.metricIcon {
+  font-size: 40rpx;
+}
+
+.metricTrend {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+
+  &.up {
+    color: $color-success;
+  }
+  &.down {
+    color: $color-error;
+  }
+  &.stable {
+    color: $color-text-tertiary;
+  }
+}
+
+.metricValue {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+}
+
+.metricLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.statsSection {
+  padding: $spacing-lg $page-padding;
+}
+
+.statsRow {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.statItem {
+  flex: 1;
+  text-align: center;
+}
+
+.statValue {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.statLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.statDivider {
+  width: 1rpx;
+  background: $color-divider;
+}
+
+.exportSection {
+  padding: 0 $page-padding $spacing-xl;
+}
+
+.exportBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.exportIcon {
+  font-size: 36rpx;
+}
+
+.exportText {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}
+
+.demandSection {
+  padding: 0 $page-padding $spacing-xl;
+}
+
+.demandChart {
+  display: flex;
+  align-items: flex-end;
+  height: 300rpx;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  gap: 4rpx;
+}
+
+.chartBarWrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.chartBar {
+  width: 100%;
+  background: $color-primary;
+  border-radius: 4rpx 4rpx 0 0;
+  transition: height 0.3s ease;
+  margin-top: auto;
+
+  &.high {
+    background: $color-error;
+  }
+  &.medium {
+    background: $color-warning;
+  }
+}
+
+.chartLabel {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  margin-top: $spacing-xs;
+}
+
+.peakHours {
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background: rgba(255, 77, 79, 0.1);
+  border-radius: $radius-md;
+}
+
+.peakLabel {
+  font-size: $font-size-sm;
+  color: $color-error;
+  margin-bottom: $spacing-sm;
+}
+
+.peakTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.peakTag {
+  padding: $spacing-xs $spacing-sm;
+  background: $color-error;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: $color-text-white;
+}
+
+.priceSection {
+  padding: 0 $page-padding $spacing-xl;
+}
+
+.priceCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.priceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.priceName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.priceBadge {
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  background: $color-tag-bg;
+  color: $color-text-secondary;
+
+  &.up {
+    background: rgba(255, 77, 79, 0.1);
+    color: $color-error;
+  }
+  &.down {
+    background: rgba(82, 196, 26, 0.1);
+    color: $color-success;
+  }
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.priceItem {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+}
+
+.priceItemLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.priceItemValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+
+  &.up {
+    color: $color-error;
+  }
+  &.down {
+    color: $color-success;
+  }
+}
+
+.priceArrow {
+  font-size: $font-size-lg;
+  color: $color-text-tertiary;
+}
+
+.priceReason {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.5;
+}
+
+.aiSection {
+  padding: 0 $page-padding $spacing-xl;
+}
+
+.aiCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.aiItem {
+  display: flex;
+  gap: $spacing-md;
+  padding-bottom: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.aiIcon {
+  font-size: 40rpx;
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-tag-bg;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+}
+
+.aiContent {
+  flex: 1;
+}
+
+.aiTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.aiDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.parkingSection {
+  padding: 0 $page-padding $spacing-xl;
+}
+
+.parkingCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.parkingHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.parkingName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.occupancyBadge {
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+
+  &.high {
+    background: $color-error;
+  }
+  &.medium {
+    background: $color-warning;
+  }
+  &.low {
+    background: $color-success;
+  }
+}
+
+.parkingAddress {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-md;
+}
+
+.parkingStats {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.parkingStat {
+  flex: 1;
+  text-align: center;
+}
+
+.parkingStatLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.parkingStatValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.occupancyBar {
+  height: 12rpx;
+  background: $color-bg-page;
+  border-radius: $radius-round;
+  overflow: hidden;
+  margin-bottom: $spacing-sm;
+}
+
+.occupancyFill {
+  height: 100%;
+  border-radius: $radius-round;
+  transition: width 0.3s ease;
+
+  &.high {
+    background: $color-error;
+  }
+  &.medium {
+    background: $color-warning;
+  }
+  &.low {
+    background: $color-success;
+  }
+}
+
+.chargerInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background: rgba(19, 194, 194, 0.1);
+  border-radius: $radius-md;
+}
+
+.chargerIcon {
+  font-size: 28rpx;
+}
+
+.chargerText {
+  font-size: $font-size-sm;
+  color: #13C2C2;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400rpx;
+  color: $color-text-secondary;
+  font-size: $font-size-lg;
+}
